@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pl" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>BMK Serwis | Specjalistyczny Warsztat BMW Warszawa Wawer</title>
+    <meta name="description" content="Profesjonalny serwis i warsztat samochodów marki BMW w Warszawie Wawer. Oferujemy diagnostykę komputerową ISTA, naprawy silników, wymianę oleju w skrzyniach ZF i serwis xDrive. Umów wizytę!">
+    <meta name="keywords" content="bmkserwis, serwis bmw, warsztat bmw warszawa, naprawa bmw, diagnostyka ista, wymiana rozrządu b47 n47, niezależny serwis bmw, mechanik bmw">
+    <meta name="author" content="BMK Serwis">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="BMK Serwis | Eksperci od Twojego BMW Warszawa Wawer">
+    <meta property="og:description" content="Najwyższa jakość obsługi, oryginalne części i wieloletnie doświadczenie. Zaufaj specjalistom z BMK Serwis.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:url" content="https://serwisbmk.com/"> 
+    <meta property="og:type" content="website">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        :root {
+            --bmw-blue: #0066b1;
+            --bmw-red: #e00034;
+            --bmw-light-blue: #009edb;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #121212;
+            scroll-behavior: smooth;
+        }
+
+        .navbar {
+            background-color: rgba(18, 18, 18, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #333;
+        }
+        
+        .navbar-brand span {
+            color: var(--bmw-blue);
+        }
+
+        .hero-section {
+            min-height: 80vh;
+            background: linear-gradient(rgba(18, 18, 18, 0.7), rgba(18, 18, 18, 0.9)), 
+                        url('assets/images/hero-background.png') center/cover;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            letter-spacing: 2px;
+        }
+
+        .btn-bmw {
+            background-color: var(--bmw-blue);
+            color: white;
+            border: 2px solid var(--bmw-blue);
+            transition: all 0.3s ease;
+        }
+
+        .btn-bmw:hover {
+            background-color: transparent;
+            color: white;
+            box-shadow: 0 0 15px rgba(0, 102, 177, 0.5);
+        }
+
+        .custom-card {
+            border: none;
+            background-color: #1e1e1e;
+            border-top: 4px solid var(--bmw-blue);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .custom-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            border-top-color: var(--bmw-red);
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 0.5rem;
+            border: 1px solid #333;
+        }
+
+        .gallery-item img {
+            transition: transform 0.5s ease;
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .decor-line {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--bmw-light-blue), var(--bmw-blue), var(--bmw-red));
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        .decor-line-left {
+            margin: 0;
+        }
+
+        .social-icon {
+            transition: color 0.3s ease, transform 0.3s ease;
+            display: inline-block;
+        }
+
+        .social-icon:hover {
+            color: var(--bmw-blue) !important;
+            transform: translateY(-3px);
+        }
+
+        .team-img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border: 3px solid var(--bmw-blue);
+        }
+
+        .floating-call-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--bmw-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 15px rgba(0, 102, 177, 0.4);
+            z-index: 1040;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            text-decoration: none;
+            animation: pulse-blue 2s infinite;
+        }
+
+        .floating-call-btn:hover {
+            background-color: var(--bmw-light-blue);
+            color: white;
+            transform: scale(1.1);
+            animation: none;
+        }
+
+        @keyframes pulse-blue {
+            0% { box-shadow: 0 0 0 0 rgba(0, 102, 177, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 102, 177, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 102, 177, 0); }
+        }
+
+        /* --- Baner Cookies --- */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid #333;
+            padding: 1rem 0;
+            z-index: 1060; /* Musi być wyżej niż floating button */
+            transform: translateY(100%);
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .cookie-banner.show {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" href="#">BMK <span>SERWIS</span></a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto fw-medium">
+                    <li class="nav-item"><a class="nav-link" href="#hero">Start</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">O nas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Usługi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#team">Zespół</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#youtube">YouTube</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#reviews">Opinie</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Kontakt</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero" class="hero-section text-center text-white">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="hero-title text-uppercase fw-bold mb-4">Zadbamy o Twoje BMW</h1>
+                    <p class="lead text-secondary mb-5">Najwyższa jakość obsługi, oryginalne części i wieloletnie doświadczenie w naprawie samochodów z Bawarii.</p>
+                    <a href="#contact" class="btn btn-bmw btn-lg px-5 py-3 rounded-1 fw-bold">Umów wizytę</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-5 bg-dark">
+        <div class="container py-5">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <h2 class="display-5 fw-bold mb-3">Pasja do Bawarii</h2>
+                    <div class="decor-line decor-line-left mb-4"></div>
+                    <p class="lead text-secondary">BMK Serwis to nie jest zwykły warsztat. To miejsce stworzone przez pasjonatów dla pasjonatów. Od ponad dekady zajmujemy się wyłącznie samochodami marki BMW.</p>
+                    <p class="text-secondary">Pracujemy na oryginalnym oprogramowaniu diagnostycznym ISTA i korzystamy ze specjalistycznych blokad rozrządu. Znamy bolączki silników N47, B47 czy N63 od podszewki. Niezależnie czy przyjeżdżasz na standardowy serwis olejowy, czy na generalny remont silnika – Twoje auto traktujemy jak własne.</p>
+                    <ul class="list-unstyled mt-4 text-secondary">
+                        <li><i class="bi bi-check-circle-fill text-primary me-2"></i> Tylko oryginalne części lub sprawdzone zamienniki OEM</li>
+                        <li><i class="bi bi-check-circle-fill text-primary me-2"></i> Pełna przejrzystość kosztów przed naprawą</li>
+                        <li><i class="bi bi-check-circle-fill text-primary me-2"></i> Wpisy do elektronicznej książki serwisowej BMW</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6">
+                    <div class="position-relative">
+                        <img src="assets/images/o-bmk-serwis-warszawa-wawer.png" alt="Nasz warsztat BMW" class="img-fluid rounded-3 shadow-lg border border-secondary">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-5">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">Nasze Usługi</h2>
+                <div class="decor-line"></div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card custom-card h-100 p-3">
+                        <div class="card-body">
+                            <h4 class="card-title fw-bold mb-3">Diagnostyka</h4>
+                            <p class="card-text text-secondary">Pełne odczyty błędów oprogramowaniem ISTA. Kodowanie modułów i adaptacje.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card custom-card h-100 p-3">
+                        <div class="card-body">
+                            <h4 class="card-title fw-bold mb-3">Serwis Silnika</h4>
+                            <p class="card-text text-secondary">Wymiana rozrządu w silnikach N47/B47, uszczelnienia Valvetronic, regeneracja VANOS.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card custom-card h-100 p-3">
+                        <div class="card-body">
+                            <h4 class="card-title fw-bold mb-3">Skrzynie Biegów</h4>
+                            <p class="card-text text-secondary">Wymiana oleju w skrzyniach automatycznych ZF 6HP/8HP wraz z miską.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card custom-card h-100 p-3">
+                        <div class="card-body">
+                            <h4 class="card-title fw-bold mb-3">xDrive & Układy</h4>
+                            <p class="card-text text-secondary">Serwis skrzynek rozdzielczych (VTG), wymiana tarcz, klocków i płynów eksploatacyjnych.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="py-5 bg-dark">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">Nasz Zespół</h2>
+                <div class="decor-line"></div>
+                <p class="text-secondary mt-4">Ludzie, dla których motoryzacja to nie praca, a styl życia.</p>
+            </div>
+
+            <div class="row g-4 text-center justify-content-center">
+                <div class="col-md-6">
+                    <div class="card bg-transparent border-0">
+                        <img src="assets/images/sebastian.png" alt="Sebastian" class="rounded-circle mx-auto mb-3 team-img shadow">
+                        <h4 class="fw-bold text-white mb-1">Sebastian</h4>
+                        <p class="text-primary fw-medium mb-2" style="color: var(--bmw-light-blue) !important;">Tutaj specjalizacja</p>
+                        <p class="text-secondary small px-3">Specjalista od silników z rodziny N i B. Z zamkniętymi oczami potrafi wymienić rozrząd w dwulitrówce diesla.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card bg-transparent border-0">
+                        <img src="assets/images/pawel.png" alt="Paweł" class="rounded-circle mx-auto mb-3 team-img shadow">
+                        <h4 class="fw-bold text-white mb-1">Paweł</h4>
+                        <p class="text-primary fw-medium mb-2" style="color: var(--bmw-light-blue) !important;">Tutaj specjalizacja</p>
+                        <p class="text-secondary small px-3">Żaden błąd w ISTA nie ma przed nim tajemnic. Mistrz kodowania modułów i doposażania aut w nowe funkcje.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="youtube" class="py-5">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">Z Życia Warsztatu</h2>
+                <div class="decor-line"></div>
+                <p class="text-secondary mt-4">Sprawdź nasze najnowsze realizacje i poradniki na kanale YouTube.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="ratio ratio-16x9 rounded-3 overflow-hidden shadow border border-secondary">
+                        <iframe src="https://www.youtube.com/embed/I7QuyC1wD1M?rel=0" title="Wideo z warsztatu 1" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="ratio ratio-16x9 rounded-3 overflow-hidden shadow border border-secondary">
+                        <iframe src="https://www.youtube.com/embed/tBD7UEN3iOM?rel=0" referrerpolicy="strict-origin-when-cross-origin" title="Wideo z warsztatu 2" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="ratio ratio-16x9 rounded-3 overflow-hidden shadow border border-secondary">
+                        <iframe src="https://www.youtube.com/embed/y3D5N0BdDN8?rel=0" referrerpolicy="strict-origin-when-cross-origin" title="Wideo z warsztatu 3" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="https://www.youtube.com/@BMKSerwis" class="btn btn-outline-light px-4 py-2 rounded-1"><i class="bi bi-youtube text-danger me-2"></i> Przejdź na nasz kanał</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="py-5 bg-dark">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">Co mówią klienci?</h2>
+                <div class="decor-line"></div>
+                <p class="text-secondary mt-4">Średnia ocen 4.9/5.0 na podstawie ponad 200 opinii w Google Maps.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card custom-card h-100 p-4">
+                        <div class="mb-3 text-warning">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="card-text text-secondary fst-italic">"Wymiana rozrządu w moim F31 przebiegła bez zarzutu. Pan Sebastian pokazał mi wszystkie zużyte części. Pełna profeska i uczciwe podejście do klienta."</p>
+                        <h6 class="fw-bold mt-auto pt-3 mb-0 text-white">- Tomasz Kowalski</h6>
+                        <small class="text-muted">BMW Seria 3 (F31)</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card custom-card h-100 p-4">
+                        <div class="mb-3 text-warning">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="card-text text-secondary fst-italic">"Inne warsztaty rozkładały ręce przy awarii xDrive. Tutaj zdiagnozowali problem w 15 minut (uszkodzony nastawnik VTG). Naprawa szybka i w rozsądnej cenie."</p>
+                        <h6 class="fw-bold mt-auto pt-3 mb-0 text-white">- Marek Z.</h6>
+                        <small class="text-muted">BMW X5 (E70)</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card custom-card h-100 p-4">
+                        <div class="mb-3 text-warning">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="card-text text-secondary fst-italic">"Przyjechałem tylko na wymianę oleju w skrzyni biegów, a zrobili mi darmowy przegląd całego zawieszenia. Zdecydowanie polecam!"</p>
+                        <h6 class="fw-bold mt-auto pt-3 mb-0 text-white">- Piotr Nowak</h6>
+                        <small class="text-muted">BMW Seria 5 (G30)</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="https://maps.app.goo.gl/ycL2pVbSbUVa8ZLo6" class="btn btn-outline-secondary px-4 py-2 rounded-1">Zobacz wszystkie opinie w Google <i class="bi bi-google ms-2"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-5 bg-black">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">Umów się na serwis</h2>
+                <div class="decor-line"></div>
+                <p class="text-secondary mt-4">Wypełnij formularz lub odwiedź nas osobiście w naszym warsztacie w Warszawie.</p>
+            </div>
+
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-8">
+                    <form class="p-4 p-md-5 border border-secondary rounded-3 bg-body-tertiary shadow-sm">
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="name" class="form-label">Imię i nazwisko</label>
+                                <input type="text" class="form-control" id="name" placeholder="Jan Kowalski" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="phone" class="form-label">Numer telefonu</label>
+                                <input type="tel" class="form-control" id="phone" placeholder="+48 000 000 000" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="carModel" class="form-label">Model BMW i nr VIN (opcjonalnie)</label>
+                            <input type="text" class="form-control" id="carModel" placeholder="np. F30 320d / WBA...">
+                        </div>
+                        <div class="mb-4">
+                            <label for="message" class="form-label">Opis usterki / zakres prac</label>
+                            <textarea class="form-control" id="message" rows="4" placeholder="Opisz z czym przyjeżdżasz..."></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-bmw btn-lg px-5">Wyślij zapytanie</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="ratio ratio-21x9 rounded-3 overflow-hidden border border-secondary shadow-lg">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2447.0219427619254!2d21.2014206!3d52.1702945!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x471ed3fafa381fb7%3A0x5640bcedb4bc0037!2sBMK%20Serwis%20-%20Partner%20BMW%20Warszawa!5e0!3m2!1spl!2spl!4v1772813749477!5m2!1spl!2spl" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-5 text-center text-secondary border-top border-secondary bg-dark">
+        <div class="container">
+            <div class="mb-4">
+                <a href="https://www.facebook.com/p/BMK-Serwis-SC-Warszawa-61558499364508/" class="text-secondary text-decoration-none mx-3 fs-3 social-icon" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                <a href="https://www.instagram.com/bmk_serwis/" class="text-secondary text-decoration-none mx-3 fs-3 social-icon" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="https://www.youtube.com/@BMKSerwis" class="text-secondary text-decoration-none mx-3 fs-3 social-icon" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            </div>
+            <p class="mb-1">© 2026 BMK Serwis. Wszelkie prawa zastrzeżone.</p>
+            <p class="mb-0">Ul. Szafirowa 65, 04-954 Warszawa | Tel: +48 725 525 530</p>
+        </div>
+    </footer>
+
+    <a href="tel:+48725525530" class="floating-call-btn" aria-label="Zadzwoń do nas">
+        <i class="bi bi-telephone-fill"></i>
+    </a>
+
+    <div id="cookieBanner" class="cookie-banner d-none">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <p class="mb-3 mb-md-0 text-secondary small text-center text-md-start pe-md-4">
+                Ta strona używa ciasteczek (cookies), aby zapewnić Ci najlepszą jakość korzystania z naszego serwisu. Dalsze korzystanie ze strony oznacza, że zgadzasz się na ich użycie.
+            </p>
+            <button id="acceptCookies" class="btn btn-bmw btn-sm px-4 fw-bold text-nowrap">Akceptuję</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const cookieBanner = document.getElementById("cookieBanner");
+            const acceptBtn = document.getElementById("acceptCookies");
+
+            // Sprawdzamy, czy użytkownik już zaakceptował cookies
+            if (!localStorage.getItem("cookieConsent")) {
+                cookieBanner.classList.remove("d-none");
+                // Krótkie opóźnienie, aby CSS mógł płynnie wysunąć pasek do góry
+                setTimeout(() => {
+                    cookieBanner.classList.add("show");
+                }, 100);
+            }
+
+            // Obsługa kliknięcia w przycisk "Akceptuję"
+            acceptBtn.addEventListener("click", function() {
+                // Zapisujemy zgodę w pamięci przeglądarki
+                localStorage.setItem("cookieConsent", "true");
+                
+                // Ukrywamy baner z animacją
+                cookieBanner.classList.remove("show");
+                setTimeout(() => {
+                    cookieBanner.classList.add("d-none");
+                }, 500); // 500ms to czas trwania animacji w CSS
+            });
+        });
+    </script>
+</body>
+</html>
